@@ -8,7 +8,7 @@ class DokterScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // ==== DATA DUMMY POLI & DOKTER ====
+    // data dokter per poli
     final List<_Poli> polis = [
       _Poli(
         nama: "POLI GIGI",
@@ -32,8 +32,6 @@ class DokterScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: const Color(0xFFF5F7FA),
-
-      // --- FIX: currentIndex = 2 (halaman Dokter) + pushReplacement ---
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: 2,
         selectedItemColor: const Color(0xFF0D99FF),
@@ -93,7 +91,7 @@ class DokterScreen extends StatelessWidget {
   }
 }
 
-// ====== WIDGET: Header poli + konten dokter ======
+// widget tile poli dengan daftar dokter
 class _PoliTile extends StatefulWidget {
   final _Poli poli;
   const _PoliTile({required this.poli});
@@ -170,7 +168,7 @@ class _PoliTileState extends State<_PoliTile> {
   }
 }
 
-// ====== GRID KARTU DOKTER (2 kolom) ======
+// =grid layout daftar dokter
 class _DoctorsGrid extends StatelessWidget {
   final List<_Doctor> doctors;
   const _DoctorsGrid({required this.doctors});
@@ -192,7 +190,7 @@ class _DoctorsGrid extends StatelessWidget {
   }
 }
 
-// ====== Kartu dokter ======
+// card dokter
 class _DoctorCard extends StatelessWidget {
   final _Doctor doctor;
   const _DoctorCard({required this.doctor});
@@ -247,7 +245,7 @@ class _DoctorCard extends StatelessWidget {
   }
 }
 
-// ====== Model sederhana ======
+// model data poli
 class _Poli {
   final String nama;
   final List<_Doctor>? doctors;
